@@ -1,125 +1,121 @@
 const products = [
   {
     id: 1,
-    name: "Embroidered Lawn 3-Piece",
-    cat: "lawn",
-    price: 2800,
-    oldPrice: 4200,
-    badge: "sale",
-    rating: 4.8,
-    reviews: 124,
-    desc: "Premium unstitched embroidered lawn 3-piece suit with a matching embroidered dupatta. Breathable, lightweight fabric ideal for everyday festive wear, finished with fine thread embroidery on the shirt front.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: [
-      { name: "Sky Blue", hex: "#6FA8D6" },
-      { name: "Maroon", hex: "#7B2D3A" },
-      { name: "Mustard", hex: "#C9A227" },
-      { name: "Emerald Green", hex: "#1F6E54" },
-    ],
-    img: "https://images.unsplash.com/photo-1756483510820-4b9302a27556?q=80&w=800&auto=format&fit=crop",
-    imgPos: "center 78%",
+    name: "Cotton 3 Piece Suit",
+    cat: "cotton3",
+    price: 1500,
+    oldPrice: null,
+    badge: null,
+    rating: 4.7,
+    reviews: 86,
+    desc: "Printed cotton 3-piece suit with a matching dupatta. Soft, breathable fabric that is comfortable for everyday wear.",
+    img: "photos/cotton-3-piece.jpg",
+    imgPos: "center 15%",
   },
   {
     id: 2,
-    name: "Bridal Chiffon Suit",
-    cat: "bridal",
-    price: 8500,
-    oldPrice: 12000,
-    badge: "popular",
-    rating: 5.0,
-    reviews: 89,
-    desc: "Luxurious bridal chiffon suit with hand-finished gold embroidery and a flowing dupatta. Designed for walima and wedding events, offering a graceful silhouette and rich, shimmering detail throughout.",
-    sizes: ["S", "M", "L", "XL", "Custom"],
-    colors: [
-      { name: "Gold", hex: "#C9A96E" },
-      { name: "Maroon", hex: "#7B2D3A" },
-      { name: "Blush Pink", hex: "#D9A6A0" },
-      { name: "Emerald Green", hex: "#1F6E54" },
-    ],
-    img: "https://images.unsplash.com/photo-1610276347233-2ab70fc71da8?q=80&w=800&auto=format&fit=crop",
-    imgPos: "center 80%",
+    name: "Swiss Lawn 3 Piece Suit",
+    cat: "3piece",
+    price: 850,
+    oldPrice: null,
+    badge: null,
+    rating: 4.8,
+    reviews: 112,
+    desc: "Swiss lawn 3-piece suit with printed shirt, trouser and dupatta. Light and airy, easy to wear through the day.",
+    img: "photos/swiss-lawn-3-piece.jpg",
+    imgPos: "center 18%",
   },
   {
     id: 3,
-    name: "Casual Kurta Shalwar",
-    cat: "kurta",
-    price: 1400,
+    name: "Lakhani Febron 3 Piece",
+    cat: "lakhani",
+    price: 1700,
     oldPrice: null,
     badge: "new",
-    rating: 4.6,
-    reviews: 201,
-    desc: "Comfortable everyday kurta and shalwar set in soft cotton blend fabric. Simple, versatile styling that works for casual outings as well as light office wear, easy to pair with any dupatta.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: [
-      { name: "Navy Blue", hex: "#142E53" },
-      { name: "Charcoal Grey", hex: "#3A3A3A" },
-      { name: "Olive Green", hex: "#5B6B3E" },
-      { name: "Black", hex: "#1A1A1A" },
-    ],
-    img: "https://images.unsplash.com/photo-1576828831022-ca41d3905fb7?q=80&w=800&auto=format&fit=crop",
-    imgPos: "center 55%",
+    rating: 4.9,
+    reviews: 64,
+    desc: "Lakhani Febron printed 3-piece set with shirt, plain trouser fabric and dupatta. Soft hand-feel with a neat floral print.",
+    img: "photos/lakhani-febron.jpg",
+    imgPos: "center 40%",
   },
   {
     id: 4,
-    name: "Kids Festive Dress",
-    cat: "kids",
-    price: 1800,
-    oldPrice: 2500,
+    name: "Polo Cotton Suit",
+    cat: "polo",
+    price: 1100,
+    oldPrice: 1400,
     badge: "sale",
-    rating: 4.9,
-    reviews: 67,
-    desc: "Playful festive frock for little girls with soft tulle layers and delicate embroidery on the yoke. Lightweight and comfortable for all-day wear during Eid and family celebrations.",
-    sizes: ["2-3Y", "4-5Y", "6-7Y", "8-9Y"],
-    colors: [
-      { name: "Pink", hex: "#F2A6C1" },
-      { name: "Lavender", hex: "#B8A1D9" },
-      { name: "Peach", hex: "#F2C9A1" },
-      { name: "Mint Green", hex: "#A8D9C4" },
-    ],
-    img: "https://images.unsplash.com/photo-1603983616455-cf2df3a547ca?q=80&w=800&auto=format&fit=crop",
-    imgPos: "center 85%",
+    rating: 4.6,
+    reviews: 98,
+    desc: "Polo Cotton printed suit fabric in a bold leaf print. Soft, durable cotton for everyday wear.",
+    img: "photos/polo-cotton.jpg",
+    imgPos: "center 55%",
   },
   {
     id: 5,
-    name: "Khaddar Winter Suit",
-    cat: "kurta",
-    price: 3200,
-    oldPrice: 4000,
+    name: "Swiss Lawn 2 Piece Suit",
+    cat: "lawn",
+    price: 600,
+    oldPrice: null,
     badge: null,
-    rating: 4.7,
-    reviews: 145,
-    desc: "Warm khaddar winter suit in a rich earthy palette with subtle tonal embroidery. Heavier weave fabric designed to keep you comfortable through Pakistan's winter months without compromising on style.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: [
-      { name: "Rust", hex: "#A5522E" },
-      { name: "Khaki", hex: "#B5A17E" },
-      { name: "Chocolate Brown", hex: "#4A2E1E" },
-      { name: "Charcoal Grey", hex: "#3A3A3A" },
-    ],
-    img: "https://images.unsplash.com/photo-1605814932543-d408d14a4cea?q=80&w=800&auto=format&fit=crop",
-    imgPos: "center 70%",
+    rating: 4.5,
+    reviews: 73,
+    desc: "Swiss lawn 2-piece suit in a bright geometric print. Lightweight fabric at an easy price.",
+    img: "photos/swiss-lawn-2-piece.jpg",
+    imgPos: "center",
   },
   {
     id: 6,
-    name: "Western Printed Top",
-    cat: "western",
+    name: "j. Deal Suite",
+    cat: "3piece",
+    price: 600,
+    oldPrice: null,
+    badge: null,
+    rating: 4.6,
+    reviews: 59,
+    desc: "Printed j. suit from our 3 suits for Rs. 1,800 deal. Bright floral prints, packed and ready to stitch.",
+    img: "photos/j-deal.jpg",
+    imgPos: "center",
+  },
+  {
+    id: 7,
+    name: "Jhalak Digital Suit",
+    cat: "lawn",
     price: 1100,
-    oldPrice: 1600,
-    badge: "new",
-    rating: 4.5,
-    reviews: 92,
-    desc: "Modern western printed top in a relaxed fit with a fresh seasonal print. Pairs easily with jeans, trousers, or a long skirt — a versatile addition to a contemporary wardrobe.",
-    sizes: ["XS", "S", "M", "L"],
-    colors: [
-      { name: "Emerald Green", hex: "#1F6E54" },
-      { name: "Mustard Yellow", hex: "#C9A227" },
-      { name: "Black", hex: "#1A1A1A" },
-      { name: "White", hex: "#F5F2EC" },
-    ],
-    img: "https://images.unsplash.com/photo-1525401118492-25e0887ede8b?q=80&w=800&auto=format&fit=crop",
-    imgPos: "center 72%",
+    oldPrice: null,
+    badge: null,
+    rating: 4.7,
+    reviews: 41,
+    desc: "Digital-printed 1-piece suit fabric with a bold red and green floral design on a soft light ground.",
+    img: "photos/jhalak-digital.jpg",
+    imgPos: "center 30%",
+  },
+  {
+    id: 8,
+    name: "Branded Lawn Cotton 2 Piece",
+    cat: "lawn",
+    price: 1250,
+    oldPrice: null,
+    badge: null,
+    rating: 4.8,
+    reviews: 77,
+    desc: "Branded lawn cotton 2-piece suit with matching shirt and trouser fabric in a leafy print.",
+    img: "photos/branded-lawn-cotton.jpg",
+    imgPos: "left 20%",
   },
 ];
+
+// Display names for the home categories
+const CAT_LABELS = {
+  lawn: "Lawn Suites",
+  "3piece": "3 Piece Suites",
+  polo: "Polo Cotton",
+  cotton3: "Cotton 3 Piece",
+  lakhani: "Lakhani Febron",
+};
+function catLabel(c) {
+  return CAT_LABELS[c] || c.charAt(0).toUpperCase() + c.slice(1);
+}
 
 // ===== LOCAL STORAGE HELPERS =====
 const STORAGE_CART = "gulTradersCart";
@@ -156,30 +152,16 @@ let wishlist = loadWishlist();
 let activeCategoryFilter = "all";
 let activeSearchQuery = "";
 
-// Render products
-function renderProducts(filter = "all", query = "") {
-  const grid = document.getElementById("productsGrid");
-  let filtered = filter === "all" ? products : products.filter((p) => p.cat === filter);
+// Home page shows these 8 as "Trending". Other pages use their own renderer (products.js).
+const TRENDING_IDS = [1, 2, 3, 4, 5, 6, 7, 8];
 
-  if (query && query.trim()) {
-    const q = query.trim().toLowerCase();
-    filtered = filtered.filter(
-      (p) => p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q),
-    );
-  }
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
 
-  if (!filtered.length) {
-    grid.innerHTML = `<div class="search-no-results">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-      <p>No products match "${query}"</p>
-    </div>`;
-    return;
-  }
-
-  grid.innerHTML = filtered
-    .map((p) => {
-      const isWished = wishlist.includes(p.id);
-      return `
+function productCardHtml(p) {
+  const isWished = wishlist.includes(p.id);
+  return `
     <div class="product-card" data-cat="${p.cat}" onclick="openQuickView(${p.id})">
       <div class="product-card-img">
         <img src="${p.img}" alt="${p.name}" loading="lazy" style="object-position:${p.imgPos || "center"}">
@@ -195,7 +177,7 @@ function renderProducts(filter = "all", query = "") {
         </div>
       </div>
       <div class="product-card-body">
-        <div class="product-card-cat">${p.cat.charAt(0).toUpperCase() + p.cat.slice(1)}</div>
+        <div class="product-card-cat">${catLabel(p.cat)}</div>
         <div class="product-card-name">${p.name}</div>
         <div class="product-card-rating">
           <div class="stars">
@@ -210,10 +192,29 @@ function renderProducts(filter = "all", query = "") {
           </div>
         </div>
       </div>
-    </div>
-  `;
-    })
-    .join("");
+    </div>`;
+}
+
+function renderProducts(filter = "all", query = "") {
+  const grid = document.getElementById("productsGrid");
+  if (!grid) return;
+  const isTrending = grid.dataset.mode === "trending";
+  let filtered = products.filter(
+    (p) => (!isTrending || TRENDING_IDS.includes(p.id)) && (filter === "all" || p.cat === filter),
+  );
+  if (query && query.trim()) {
+    const q = query.trim().toLowerCase();
+    filtered = filtered.filter((p) => p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q));
+  }
+  if (!filtered.length) {
+    const msg = query && query.trim() ? `No products match "${escapeHtml(query)}"` : "No products in this category";
+    grid.innerHTML = `<div class="search-no-results">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <p>${msg}</p>
+    </div>`;
+    return;
+  }
+  grid.innerHTML = filtered.map(productCardHtml).join("");
 }
 
 // Tab filter
@@ -246,8 +247,21 @@ function filterProducts(cat, btn) {
 
 function scrollToProducts(cat) {
   activeCategoryFilter = cat;
+  document.querySelectorAll(".cat-card").forEach((c) => {
+    c.classList.toggle("active", c.dataset.cat === cat);
+  });
   renderProducts(cat);
   document.getElementById("products").scrollIntoView({ behavior: "smooth" });
+}
+
+// Item counts on the category cards come from the real product list
+function updateCategoryCounts() {
+  document.querySelectorAll(".cat-card[data-cat]").forEach((card) => {
+    const cat = card.dataset.cat;
+    const n = products.filter((p) => cat === "all" || p.cat === cat).length;
+    const el = card.querySelector(".cat-count");
+    if (el) el.textContent = n + (n === 1 ? " item" : " items");
+  });
 }
 
 // ===== CART =====
@@ -499,8 +513,7 @@ function openQuickView(id) {
 
   document.getElementById("qvMedia").innerHTML =
     `<img src="${p.img}" alt="${p.name}" title="Click to enlarge" style="width:100%;height:100%;object-fit:cover;object-position:${p.imgPos || "center"};cursor:zoom-in" onclick="event.stopPropagation(); openLightbox('${p.img}')">`;
-  document.getElementById("qvCat").textContent =
-    p.cat.charAt(0).toUpperCase() + p.cat.slice(1);
+  document.getElementById("qvCat").textContent = catLabel(p.cat);
   document.getElementById("qvName").textContent = p.name;
   document.getElementById("qvRating").innerHTML = `
     <div class="stars">${[1, 2, 3, 4, 5].map(() => `<svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`).join("")}</div>
@@ -528,6 +541,8 @@ function openQuickView(id) {
     .join("");
 
   document.getElementById("qvQtyNum").textContent = qvQty;
+  document.getElementById("qvSizeList").parentElement.style.display = p.sizes && p.sizes.length ? "" : "none";
+  document.getElementById("qvColorList").parentElement.style.display = p.colors && p.colors.length ? "" : "none";
 
   const addBtn = document.getElementById("qvAddBtn");
   addBtn.onclick = () => {
@@ -627,7 +642,7 @@ function liveSearch(value) {
 document.addEventListener("keydown", (e) => {
   if (
     e.key === "Escape" &&
-    document.getElementById("searchOverlay").classList.contains("open")
+    document.getElementById("searchOverlay")?.classList.contains("open")
   ) {
     closeSearch();
   }
@@ -664,6 +679,7 @@ window.addEventListener("scroll", () => {
 
 // Init
 renderProducts();
+updateCategoryCounts();
 updateCart();
 updateWishlistBadge();
 
@@ -735,11 +751,12 @@ window.addEventListener("load", function () {
 // ===== SCROLL LOCK: page scroll stops while a panel/modal is open =====
 function syncScrollLock() {
   const open = document.querySelector(
-    ".cart-sidebar.open, .checkout-info-modal.open, .qv-overlay.open, .img-lightbox.open",
+    ".cart-sidebar.open, .checkout-info-modal.open, .qv-overlay.open, .img-lightbox.open, .mobile-overlay.open",
   );
   document.body.style.overflow = open ? "hidden" : "";
+  document.documentElement.style.overflow = open ? "hidden" : "";
 }
-["openCart", "closeCart", "openWishlist", "closeWishlist", "openCheckoutInfo", "closeCheckoutInfo", "openQuickView", "closeQuickView"].forEach((name) => {
+["toggleMenu", "closeMenu", "openCart", "closeCart", "openWishlist", "closeWishlist", "openCheckoutInfo", "closeCheckoutInfo", "openQuickView", "closeQuickView"].forEach((name) => {
   const orig = window[name];
   if (typeof orig !== "function") return;
   window[name] = function (...args) {
