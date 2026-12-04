@@ -9,7 +9,7 @@ const products = [
     rating: 4.7,
     reviews: 86,
     desc: "Printed digital cotton 3-piece suit with a matching dupatta. Soft, breathable fabric that is comfortable for everyday wear.",
-    img: "photos/cotton-3-piece.jpg",
+    img: "photos/classic-cotton-3p-22.webp",
     imgPos: "center 15%",
   },
   {
@@ -22,7 +22,7 @@ const products = [
     rating: 4.8,
     reviews: 112,
     desc: "Swiss lawn 3-piece suit with printed shirt, trouser and dupatta. Light and airy, easy to wear through the day.",
-    img: "photos/swiss-lawn-3-piece.jpg",
+    img: "photos/swiss-lawn-3p-12.webp",
     imgPos: "center 18%",
   },
   {
@@ -35,7 +35,7 @@ const products = [
     rating: 4.9,
     reviews: 64,
     desc: "Lakhani Febron printed 3-piece set with shirt, plain trouser fabric and dupatta. Soft hand-feel with a neat floral print.",
-    img: "photos/lakhani-febron.jpg",
+    img: "photos/lakhani-fabric-17.webp",
     imgPos: "center 40%",
   },
   {
@@ -48,7 +48,7 @@ const products = [
     rating: 4.6,
     reviews: 98,
     desc: "Polo Cotton printed suit fabric in a bold leaf print. Soft, durable cotton for everyday wear.",
-    img: "photos/polo-cotton.jpg",
+    img: "photos/polo-cotton-16.webp",
     imgPos: "center 55%",
   },
   {
@@ -61,7 +61,7 @@ const products = [
     rating: 4.5,
     reviews: 73,
     desc: "Swiss lawn 2-piece suit in a bright geometric print. Lightweight fabric at an easy price.",
-    img: "photos/swiss-lawn-2-piece.jpg",
+    img: "photos/swiss-lawn-2-piece.webp",
     imgPos: "center",
   },
   {
@@ -74,7 +74,7 @@ const products = [
     rating: 4.6,
     reviews: 59,
     desc: "Printed j. suit from our 3 suits for Rs. 1,800 deal. Bright floral prints, packed and ready to stitch.",
-    img: "photos/j-deal.jpg",
+    img: "photos/j-swiss-lawn-05.webp",
     imgPos: "center",
   },
   {
@@ -87,7 +87,7 @@ const products = [
     rating: 4.7,
     reviews: 41,
     desc: "Digital-printed 1-piece suit fabric with a bold red and green floral design on a soft light ground.",
-    img: "photos/jhalak-digital.jpg",
+    img: "photos/jhalak-digital-12.webp",
     imgPos: "center 30%",
   },
   {
@@ -100,7 +100,7 @@ const products = [
     rating: 4.8,
     reviews: 77,
     desc: "Branded lawn cotton 2-piece suit with matching shirt and trouser fabric in a leafy print.",
-    img: "photos/branded-lawn-cotton.jpg",
+    img: "photos/amal-classic-2p-01.webp",
     imgPos: "left 20%",
   },
 ];
