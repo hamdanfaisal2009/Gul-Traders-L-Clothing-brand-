@@ -27,8 +27,8 @@
             <li><a href="index.html">Home</a></li>
             <li><a href="#categories">Categories</a></li>
             <li><a href="#products">Products</a></li>
-            <li><a href="index.html#about">About</a></li>
             <li><a href="index.html#deals">Deals</a></li>
+            <li><a href="index.html#about">About</a></li>
         </ul>
         <div class="nav-right">
             <button class="nav-icon-btn" onclick="openSearch()" aria-label="Search">
@@ -68,8 +68,8 @@
             <a href="index.html" onclick="closeMenu()">Home</a>
             <a href="#categories" onclick="closeMenu()">Categories</a>
             <a href="#products" onclick="closeMenu()">Products</a>
-            <a href="index.html#about" onclick="closeMenu()">About</a>
             <a href="index.html#deals" onclick="closeMenu()">Deals</a>
+            <a href="index.html#about" onclick="closeMenu()">About</a>
             <a href="index.html#reviews" onclick="closeMenu()">Reviews</a>
             <div class="mobile-social">
                 <a href="#" aria-label="Instagram">
@@ -260,90 +260,46 @@
                     collections.</p>
             </div>
 
-            <!-- <div class="categories-filter">
-                <button class="cat-btn active" data-cat="all" onclick="setCat('all')">All Categories</button>
-                <button class="cat-btn" data-cat="lawn" onclick="setCat('lawn')">Lawn 2 & 3 piece</button>
-                <button class="cat-btn" data-cat="kurta" onclick="setCat('kurta')">Dijital 1 Piece</button>
-                <button class="cat-btn" data-cat="bridal" onclick="setCat('bridal')">J •</button>
-                <button class="cat-btn" data-cat="kids" onclick="setCat('kids')">Cotton 2 Piece</button>
-                <button class="cat-btn" data-cat="western" onclick="setCat('western')">Cotton 3 Piece</button>
-            </div> -->
-
             <div class="categories-grid">
-                <div class="cat-card" data-cat="lawn" onclick="setCat('lawn')">
-                    <div class="cat-card-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round">
-                            <path d="M12 2C8.5 2 6 5 6 8c0 4 6 14 6 14s6-10 6-14c0-3-2.5-6-6-6z" />
-                            <circle cx="12" cy="8" r="2" />
-                        </svg>
-                    </div>
-                    <h3>Classic Cotton <br> 2 & 3 piece </h3>
-                    <!-- <span>240+ items</span> -->
+                <div class="cat-card active" data-cat="all" onclick="pickCat('all')">
+                    <div class="cat-card-photo cat-card-all"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></div>
+                    <h3>All Items</h3>
                 </div>
-                <div class="cat-card" data-cat="kurta" onclick="setCat('kurta')">
-                    <div class="cat-card-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round">
-                            <path
-                                d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.57a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.57a2 2 0 0 0-1.34-2.23z" />
-                        </svg>
-                    </div>
-                    <h3>Amal Classic <br> 2 piece</h3>
-                    <!-- <span>380+ items</span> -->
+                <div class="cat-card" data-cat="polo-cotton" onclick="pickCat('polo-cotton')">
+                    <div class="cat-card-photo"><img src="photos/polo-cotton.jpg" alt="Polo Cotton" loading="lazy" style="object-position: center 55%" /></div>
+                    <h3>Polo Cotton</h3>
                 </div>
-                <div class="cat-card" data-cat="bridal" onclick="setCat('bridal')">
-                    <div class="cat-card-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round">
-                            <path
-                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-                        </svg>
-                    </div>
-                    <h3>J• Swiss lawn <br> 3 piece</h3>
-                    <!-- <span>120+ items</span> -->
+                <div class="cat-card" data-cat="amal-classic-2p" onclick="pickCat('amal-classic-2p')">
+                    <div class="cat-card-photo"><img src="photos/branded-lawn-cotton.jpg" alt="Amal Classic 2 Piece" loading="lazy" style="object-position: center 20%" /></div>
+                    <h3>Amal Classic 2 Piece</h3>
                 </div>
-                <div class="cat-card" data-cat="kids" onclick="setCat('kids')">
-                    <div class="cat-card-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round">
-                            <circle cx="12" cy="5" r="3" />
-                            <path d="M12 8v4M9 21v-5a3 3 0 0 1 6 0v5" />
-                            <path d="M6 21l3-4M18 21l-3-4" />
-                        </svg>
-                    </div>
-                    <h3>Digital 1 piece</h3>
-                    <!-- <span>195+ items</span> -->
+                <div class="cat-card" data-cat="classic-cotton-2p" onclick="pickCat('classic-cotton-2p')">
+                    <div class="cat-card-photo"><img src="https://bwvugaovuqgushcfowrs.supabase.co/storage/v1/object/public/Products-all/classic-cotton-2p/classic-cotton-2p-01.webp" alt="Classic Cotton 2 Piece" loading="lazy" style="object-position: center 25%" /></div>
+                    <h3>Classic Cotton 2 Piece</h3>
                 </div>
-                <div class="cat-card" data-cat="western" onclick="setCat('western')">
-                    <div class="cat-card-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round">
-                            <path d="M6 2v6l-2 2v12h16V10L18 8V2" />
-                            <path d="M6 8h12" />
-                            <path d="M12 2v6" />
-                        </svg>
-                    </div>
-                    <h3>Lakhani Fabric <br> 3 piece </h3>
-                    <!-- <span>150+ items</span> -->
+                <div class="cat-card" data-cat="classic-cotton-3p" onclick="pickCat('classic-cotton-3p')">
+                    <div class="cat-card-photo"><img src="photos/cotton-3-piece.jpg" alt="Classic Cotton 3 Piece" loading="lazy" style="object-position: center 18%" /></div>
+                    <h3>Classic Cotton 3 Piece</h3>
                 </div>
-                <div class="cat-card" data-cat="all" onclick="setCat('all')">
-                    <div class="cat-card-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round">
-                            <circle cx="12" cy="12" r="3" />
-                            <path d="M19.07 4.93A10 10 0 0 0 4.93 19.07" />
-                            <path d="M4.93 4.93A10 10 0 0 1 19.07 19.07" />
-                        </svg>
-                    </div>
-                    <h3>Polo Cotton <br> 2 piece </h3>
-                    <!-- <span>90+ items</span> -->
+                <div class="cat-card" data-cat="j-swiss-lawn" onclick="pickCat('j-swiss-lawn')">
+                    <div class="cat-card-photo"><img src="photos/j-deal.jpg" alt="J. Swiss Lawn" loading="lazy" style="object-position: center" /></div>
+                    <h3>J. Swiss Lawn</h3>
                 </div>
-
-                <div class="cat-card" data-cat="all" onclick="setCat('all')">
-                    <div class="cat-card-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round">
-                            <circle cx="12" cy="12" r="3" />
-                            <path d="M19.07 4.93A10 10 0 0 0 4.93 19.07" />
-                            <path d="M4.93 4.93A10 10 0 0 1 19.07 19.07" />
-                        </svg>
-                    </div>
-                    <h3>Swiss Lawn <br> 2 & 3 piece</h3>
-                    <!-- <span>90+ items</span> -->
+                <div class="cat-card" data-cat="jhalak-digital" onclick="pickCat('jhalak-digital')">
+                    <div class="cat-card-photo"><img src="photos/jhalak-digital.jpg" alt="Jhalak Digital" loading="lazy" style="object-position: center 30%" /></div>
+                    <h3>Jhalak Digital</h3>
+                </div>
+                <div class="cat-card" data-cat="lakhani-fabric" onclick="pickCat('lakhani-fabric')">
+                    <div class="cat-card-photo"><img src="photos/lakhani-febron.jpg" alt="Lakhani Fabric" loading="lazy" style="object-position: center 45%" /></div>
+                    <h3>Lakhani Fabric</h3>
+                </div>
+                <div class="cat-card" data-cat="swiss-lawn-2p" onclick="pickCat('swiss-lawn-2p')">
+                    <div class="cat-card-photo"><img src="photos/swiss-lawn-2-piece.jpg" alt="Swiss Lawn 2 Piece" loading="lazy" style="object-position: center" /></div>
+                    <h3>Swiss Lawn 2 Piece</h3>
+                </div>
+                <div class="cat-card" data-cat="swiss-lawn-3p" onclick="pickCat('swiss-lawn-3p')">
+                    <div class="cat-card-photo"><img src="photos/swiss-lawn-3-piece.jpg" alt="Swiss Lawn 3 Piece" loading="lazy" style="object-position: center 20%" /></div>
+                    <h3>Swiss Lawn 3 Piece</h3>
                 </div>
             </div>
         </section>
@@ -356,7 +312,7 @@
             <circle cx="11" cy="11" r="8" />
             <path d="m21 21-4.35-4.35" />
           </svg>
-          <input type="text" id="searchInput" placeholder="Search Lawn, Bridal, Kurta, Kids, Western..." oninput="liveSearch(this.value)" autocomplete="off" />
+          <input type="text" id="searchInput" placeholder="Search Polo Cotton, Lakhani, Swiss Lawn, Jhalak..." oninput="liveSearch(this.value)" autocomplete="off" />
           <button class="search-close" onclick="closeSearch()" aria-label="Close search">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
               <line x1="18" y1="6" x2="6" y2="18" />
@@ -500,6 +456,7 @@
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
         crossorigin="anonymous"></script>
     <script src="app.js"></script>
+    <script src="catalog.js"></script>
     <script src="products.js"></script>
 </body>
 

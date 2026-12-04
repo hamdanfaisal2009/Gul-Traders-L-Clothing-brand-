@@ -18,9 +18,10 @@ function renderPage() {
 
   let list = products.filter(
     (p) =>
+      p.catalog &&
       (pageState.cat === "all" || p.cat === pageState.cat) &&
       tagMatches(p, pageState.tag) &&
-      (!q || p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q)),
+      (!q || p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q) || catLabel(p.cat).toLowerCase().includes(q)),
   );
 
   if (pageState.sort === "price-asc") list.sort((a, b) => a.price - b.price);
@@ -28,7 +29,10 @@ function renderPage() {
   else if (pageState.sort === "name") list.sort((a, b) => a.name.localeCompare(b.name));
 
   const count = document.getElementById("resultCount");
-  if (count) count.textContent = list.length + (list.length === 1 ? " product" : " products");
+  if (count) {
+    const label = pageState.cat === "all" ? "All Items" : catLabel(pageState.cat);
+    count.textContent = label + " (" + list.length + (list.length === 1 ? " suit)" : " suits)");
+  }
 
   if (!list.length) {
     const txt = q ? ` for "${escapeHtml(pageState.query.trim())}"` : "";
@@ -57,6 +61,15 @@ function setCat(cat) {
   pageState.cat = cat;
   syncActive(".cat-btn, .cat-card", "cat", cat);
   renderPage();
+}
+
+// Category card click: filter, keep ?cat= in the URL, and scroll down to the suits
+function pickCat(cat) {
+  setCat(cat);
+  try {
+    history.replaceState(null, "", cat === "all" ? location.pathname : "?cat=" + cat);
+  } catch (e) {}
+  document.getElementById("products").scrollIntoView({ behavior: "smooth" });
 }
 
 function setTag(tag) {
@@ -97,4 +110,6 @@ window.liveSearch = function (value) {
   syncActive(".cat-btn, .cat-card", "cat", pageState.cat);
   renderPage();
   if (params.get("search") === "1") setTimeout(window.openSearch, 300);
+  // Coming from a deal card / ?cat= link: land directly on the filtered suits
+  else if (cat && pageState.cat !== "all") setTimeout(() => document.getElementById("products").scrollIntoView({ behavior: "smooth" }), 150);
 })();
