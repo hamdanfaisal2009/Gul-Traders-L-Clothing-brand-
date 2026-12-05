@@ -156,7 +156,13 @@ let activeSearchQuery = "";
 const TRENDING_IDS = [1, 2, 3, 4, 5, 6, 7, 8];
 
 function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  return String(s).replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        c
+      ],
+  );
 }
 
 function productCardHtml(p) {
@@ -200,14 +206,22 @@ function renderProducts(filter = "all", query = "") {
   if (!grid) return;
   const isTrending = grid.dataset.mode === "trending";
   let filtered = products.filter(
-    (p) => (!isTrending || TRENDING_IDS.includes(p.id)) && (filter === "all" || p.cat === filter),
+    (p) =>
+      (!isTrending || TRENDING_IDS.includes(p.id)) &&
+      (filter === "all" || p.cat === filter),
   );
   if (query && query.trim()) {
     const q = query.trim().toLowerCase();
-    filtered = filtered.filter((p) => p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q));
+    filtered = filtered.filter(
+      (p) =>
+        p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q),
+    );
   }
   if (!filtered.length) {
-    const msg = query && query.trim() ? `No products match "${escapeHtml(query)}"` : "No products in this category";
+    const msg =
+      query && query.trim()
+        ? `No products match "${escapeHtml(query)}"`
+        : "No products in this category";
     grid.innerHTML = `<div class="search-no-results">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
       <p>${msg}</p>
@@ -322,7 +336,9 @@ function updateCart() {
         const metaBits = [];
         if (item.size) metaBits.push(`Size: ${item.size}`);
         if (item.colors && item.colors.length)
-          metaBits.push(`Color${item.colors.length > 1 ? "s" : ""}: ${item.colors.join(", ")}`);
+          metaBits.push(
+            `Color${item.colors.length > 1 ? "s" : ""}: ${item.colors.join(", ")}`,
+          );
         return `
       <div class="cart-item">
         <div class="cart-item-img">
@@ -407,7 +423,9 @@ function submitCheckoutInfo() {
     const bits = [`Qty: ${item.qty}`];
     if (item.size) bits.push(`Size: ${item.size}`);
     if (item.colors && item.colors.length)
-      bits.push(`Color${item.colors.length > 1 ? "s" : ""}: ${item.colors.join(", ")}`);
+      bits.push(
+        `Color${item.colors.length > 1 ? "s" : ""}: ${item.colors.join(", ")}`,
+      );
     const calc =
       item.qty > 1
         ? `${item.price.toLocaleString()} x ${item.qty} = ${lineTotal.toLocaleString()}`
@@ -541,8 +559,10 @@ function openQuickView(id) {
     .join("");
 
   document.getElementById("qvQtyNum").textContent = qvQty;
-  document.getElementById("qvSizeList").parentElement.style.display = p.sizes && p.sizes.length ? "" : "none";
-  document.getElementById("qvColorList").parentElement.style.display = p.colors && p.colors.length ? "" : "none";
+  document.getElementById("qvSizeList").parentElement.style.display =
+    p.sizes && p.sizes.length ? "" : "none";
+  document.getElementById("qvColorList").parentElement.style.display =
+    p.colors && p.colors.length ? "" : "none";
 
   const addBtn = document.getElementById("qvAddBtn");
   addBtn.onclick = () => {
@@ -742,7 +762,8 @@ window.addEventListener("load", function () {
       setTimeout(function () {
         loader.classList.add("hide");
         document.body.style.overflow = "";
-        if (typeof initEntranceAnimations === "function") initEntranceAnimations();
+        if (typeof initEntranceAnimations === "function")
+          initEntranceAnimations();
       }, 200);
     }
   }, 160);
@@ -756,7 +777,18 @@ function syncScrollLock() {
   document.body.style.overflow = open ? "hidden" : "";
   document.documentElement.style.overflow = open ? "hidden" : "";
 }
-["toggleMenu", "closeMenu", "openCart", "closeCart", "openWishlist", "closeWishlist", "openCheckoutInfo", "closeCheckoutInfo", "openQuickView", "closeQuickView"].forEach((name) => {
+[
+  "toggleMenu",
+  "closeMenu",
+  "openCart",
+  "closeCart",
+  "openWishlist",
+  "closeWishlist",
+  "openCheckoutInfo",
+  "closeCheckoutInfo",
+  "openQuickView",
+  "closeQuickView",
+].forEach((name) => {
   const orig = window[name];
   if (typeof orig !== "function") return;
   window[name] = function (...args) {
@@ -777,32 +809,44 @@ function closeLightbox() {
   syncScrollLock();
 }
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && document.getElementById("imgLightbox").classList.contains("open")) {
+  if (
+    e.key === "Escape" &&
+    document.getElementById("imgLightbox").classList.contains("open")
+  ) {
     closeLightbox();
   }
 });
 
 // ===== SCROLL REVEAL (fade up / left-right), skipped when reduced motion is on =====
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const revealObserver = "IntersectionObserver" in window && !reduceMotion
-  ? new IntersectionObserver(
-      (entries) => {
-        entries.forEach((en) => {
-          if (en.isIntersecting) {
-            const el = en.target;
-            el.classList.add("is-in");
-            revealObserver.unobserve(el);
-            // Clean up after the animation so hover/transform styles are not overridden later
-            setTimeout(() => {
-              el.classList.remove("js-reveal", "up", "from-left", "from-right", "is-in");
-              el.style.transitionDelay = "";
-            }, 1100);
-          }
-        });
-      },
-      { threshold: 0.15, rootMargin: "0px 0px -40px 0px" },
-    )
-  : null;
+const reduceMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)",
+).matches;
+const revealObserver =
+  "IntersectionObserver" in window && !reduceMotion
+    ? new IntersectionObserver(
+        (entries) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) {
+              const el = en.target;
+              el.classList.add("is-in");
+              revealObserver.unobserve(el);
+              // Clean up after the animation so hover/transform styles are not overridden later
+              setTimeout(() => {
+                el.classList.remove(
+                  "js-reveal",
+                  "up",
+                  "from-left",
+                  "from-right",
+                  "is-in",
+                );
+                el.style.transitionDelay = "";
+              }, 1100);
+            }
+          });
+        },
+        { threshold: 0.15, rootMargin: "0px 0px -40px 0px" },
+      )
+    : null;
 
 function applyReveal(selector, dir, stagger) {
   if (!revealObserver) return;
@@ -868,10 +912,18 @@ function updateAutoHover() {
   const bandBottom = mid + half;
   const inBand = cards
     .map((el) => ({ el, r: el.getBoundingClientRect() }))
-    .filter((o) => o.r.height > 0 && o.r.top <= bandBottom && o.r.bottom >= bandTop)
-    .sort((a, b) => (Math.abs(a.r.top - b.r.top) < 40 ? a.r.left - b.r.left : a.r.top - b.r.top))
+    .filter(
+      (o) => o.r.height > 0 && o.r.top <= bandBottom && o.r.bottom >= bandTop,
+    )
+    .sort((a, b) =>
+      Math.abs(a.r.top - b.r.top) < 40
+        ? a.r.left - b.r.left
+        : a.r.top - b.r.top,
+    )
     .map((o) => o.el);
-  pickAutoHoverIndexes(inBand.length).forEach((i) => inBand[i].classList.add("auto-hover"));
+  pickAutoHoverIndexes(inBand.length).forEach((i) =>
+    inBand[i].classList.add("auto-hover"),
+  );
 }
 
 function scheduleAutoHover() {

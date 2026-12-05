@@ -21,17 +21,24 @@ function renderPage() {
       p.catalog &&
       (pageState.cat === "all" || p.cat === pageState.cat) &&
       tagMatches(p, pageState.tag) &&
-      (!q || p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q) || catLabel(p.cat).toLowerCase().includes(q)),
+      (!q ||
+        p.name.toLowerCase().includes(q) ||
+        p.cat.toLowerCase().includes(q) ||
+        catLabel(p.cat).toLowerCase().includes(q)),
   );
 
   if (pageState.sort === "price-asc") list.sort((a, b) => a.price - b.price);
-  else if (pageState.sort === "price-desc") list.sort((a, b) => b.price - a.price);
-  else if (pageState.sort === "name") list.sort((a, b) => a.name.localeCompare(b.name));
+  else if (pageState.sort === "price-desc")
+    list.sort((a, b) => b.price - a.price);
+  else if (pageState.sort === "name")
+    list.sort((a, b) => a.name.localeCompare(b.name));
 
   const count = document.getElementById("resultCount");
   if (count) {
-    const label = pageState.cat === "all" ? "All Items" : catLabel(pageState.cat);
-    count.textContent = label + " (" + list.length + (list.length === 1 ? " suit)" : " suits)");
+    const label =
+      pageState.cat === "all" ? "All Items" : catLabel(pageState.cat);
+    count.textContent =
+      label + " (" + list.length + (list.length === 1 ? " suit)" : " suits)");
   }
 
   if (!list.length) {
@@ -67,7 +74,11 @@ function setCat(cat) {
 function pickCat(cat) {
   setCat(cat);
   try {
-    history.replaceState(null, "", cat === "all" ? location.pathname : "?cat=" + cat);
+    history.replaceState(
+      null,
+      "",
+      cat === "all" ? location.pathname : "?cat=" + cat,
+    );
   } catch (e) {}
   document.getElementById("products").scrollIntoView({ behavior: "smooth" });
 }
@@ -111,5 +122,12 @@ window.liveSearch = function (value) {
   renderPage();
   if (params.get("search") === "1") setTimeout(window.openSearch, 300);
   // Coming from a deal card / ?cat= link: land directly on the filtered suits
-  else if (cat && pageState.cat !== "all") setTimeout(() => document.getElementById("products").scrollIntoView({ behavior: "smooth" }), 150);
+  else if (cat && pageState.cat !== "all")
+    setTimeout(
+      () =>
+        document
+          .getElementById("products")
+          .scrollIntoView({ behavior: "smooth" }),
+      150,
+    );
 })();
